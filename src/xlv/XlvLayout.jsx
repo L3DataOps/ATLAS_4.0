@@ -1,63 +1,109 @@
 import { useState } from "react";
-import { Outlet, NavLink } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 import { useXlvAuth } from "./auth/XlvAuthContext";
-import "./tera.css";
-
-const navItems = [
-  { to: "/xlv", label: "Dashboard", end: true },
-  // Add more XLV pages here
-  // { to: "/xlv/something", label: "Something" },
-];
+import "./XlvLayout.css";
+import notificationIcon from "./images/notificationIcon.png";
 
 export default function XlvLayout() {
   const { user, logout } = useXlvAuth();
-  const [open, setOpen] = useState(false);
+
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+
+  const username = user?.name || user?.username || "User";
+
+  // Temporary notification data.
+  // Later, we can replace this with data from the XLV API.
+  const notifications = [];
+
+  const unreadCount = notifications.filter(
+    (notification) => !notification.read,
+  ).length;
 
   return (
     <div className="xlv-layout">
-      <aside className={`xlv-sidebar ${open ? "open" : ""}`}>
+      <header className="xlv-topbar">
         <div className="xlv-brand">XLV</div>
 
-        <nav className="xlv-nav">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              onClick={() => setOpen(false)}
-              className={({ isActive }) =>
-                `xlv-nav-link ${isActive ? "active" : ""}`
-              }
+        <div className="xlv-topbar-actions">
+          {/* Notification button */}
+          <div className="xlv-notification-menu">
+            <button
+              className="xlv-notification-button"
+              onClick={() => {
+                setNotificationsOpen(!notificationsOpen);
+                setDropdownOpen(false);
+              }}
+              aria-label="Notifications"
             >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
+              <img
+                src={notificationIcon}
+                alt="Notifications"
+                className="xlv-bell-icon"
+              />
 
-        <div className="xlv-sidebar-footer">
-          <div className="xlv-user">{user?.name || user?.username}</div>
-          <button onClick={logout}>Log out</button>
+              {unreadCount > 0 && (
+                <span className="xlv-notification-badge">{unreadCount}</span>
+              )}
+            </button>
+
+            {notificationsOpen && (
+              <div className="xlv-notification-dropdown">
+                <div className="xlv-dropdown-header">Notifications</div>
+
+                {notifications.length === 0 ? (
+                  <p className="xlv-no-notifications">You're all caught up!</p>
+                ) : (
+                  notifications.map((notification) => (
+                    <div
+                      key={notification.id}
+                      className="xlv-notification-item"
+                    >
+                      <p>{notification.message}</p>
+                      <span>{notification.time}</span>
+                    </div>
+                  ))
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* User dropdown */}
+          <div className="xlv-user-menu">
+            <button
+              className="xlv-user-button"
+              onClick={() => {
+                setDropdownOpen(!dropdownOpen);
+                setNotificationsOpen(false);
+              }}
+            >
+              <span>{username}</span>
+              <span className="xlv-dropdown-arrow">▾</span>
+            </button>
+
+            {dropdownOpen && (
+              <div className="xlv-dropdown">
+                <button
+                  onClick={() => {
+                    setDropdownOpen(false);
+                    // Change password functionality will go here
+                  }}
+                >
+                  Change Password
+                </button>
+
+                <button onClick={logout} className="xlv-logout-button">
+                  Log Out
+                </button>
+              </div>
+            )}
+          </div>
         </div>
-      </aside>
+      </header>
 
-      {open && <div className="xlv-backdrop" onClick={() => setOpen(false)} />}
-
-      <div className="xlv-main">
-        <header className="xlv-topbar">
-          <button
-            className="xlv-menu-btn"
-            onClick={() => setOpen(true)}
-            aria-label="Open menu"
-          >
-            ☰
-          </button>
-          <span className="xlv-topbar-title">XLV</span>
-        </header>
-
-        <main className="xlv-content">
-          <Outlet />
-        </main>
-      </div>
+      <main className="xlv-content">
+        <Outlet />
+      </main>
     </div>
   );
 }

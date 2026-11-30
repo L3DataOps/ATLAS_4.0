@@ -1,0 +1,211 @@
+
+.xlv-add {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 24px 50px;
+}
+
+.xlv-add-header {
+  margin-bottom: 25px;
+}
+
+.xlv-add-header h1 {
+  margin: 0;
+}
+
+.xlv-add-header p {
+  margin-top: 6px;
+  color: #666;
+}
+
+.xlv-add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.xlv-form-section {
+  background: white;
+  padding: 24px;
+  border-radius: 10px;
+  border: 1px solid #e5e5e5;
+}
+
+.xlv-form-section h2 {
+  margin: 0 0 22px;
+  font-size: 20px;
+}
+
+.xlv-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.xlv-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.xlv-form-group:last-child {
+  margin-bottom: 0;
+}
+
+.xlv-form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.xlv-form-group input,
+.xlv-form-group select,
+.xlv-form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  background: white;
+}
+
+.xlv-form-group input:focus,
+.xlv-form-group select:focus,
+.xlv-form-group textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+.xlv-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.xlv-radio-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.xlv-radio-option input {
+  width: auto;
+}
+
+.xlv-form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.xlv-submit-button {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.xlv-submit-button:hover {
+  background: #1d4ed8;
+}
+
+@media (max-width: 700px) {
+  .xlv-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .xlv-form-section {
+    padding: 18px;
+  }
+}
+/* CONFIRMATION POPUP BACKGROUND */
+.xlv-confirmation-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* CONFIRMATION POPUP BOX */
+.xlv-confirmation-popup {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.xlv-confirmation-popup h2 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.xlv-confirmation-popup p {
+  color: #555;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.xlv-confirmation-popup button {
+  padding: 10px 25px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.xlv-confirmation-popup button:hover {
+  background: #1d4ed8;
+}
+/* VALIDATION ERROR SUMMARY */
+.xlv-error-summary {
+  background: #fef2f2;
+  border: 1px solid #dc2626;
+  border-radius: 8px;
+  padding: 16px 20px;
+  color: #991b1b;
+}
+
+.xlv-error-summary h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.xlv-error-summary ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+/* HIGHLIGHT INVALID FIELDS */
+.xlv-form-group input.xlv-field-error,
+.xlv-form-group select.xlv-field-error {
+  border: 1px solid #dc2626;
+  background: #fef2f2;
+}
+
+/* HIGHLIGHT INVALID RADIO GROUP */
+.xlv-radio-error {
+  border: 1px solid #dc2626;
+  border-radius: 6px;
+  padding: 10px;
+}
