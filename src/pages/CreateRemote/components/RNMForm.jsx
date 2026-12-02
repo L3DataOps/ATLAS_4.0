@@ -51,8 +51,7 @@ const RNMForm = ({
             <option>Major</option>
             <option>Minor</option>
             <option>Network</option>
-            <option>Facilities</option>
-            <option>Civil</option>
+            <option>Maintenance</option>
             <option>Site Access</option>
           </select>
         </div>

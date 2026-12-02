@@ -1,10 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import html2pdf from "html2pdf.js";
-import {
-  PDF_CSS,
-  buildReportBody,
-  buildPreviewHtml,
-} from "./CaseReportTemplate";
+
+import { buildPreviewHtml } from "./CaseReportTemplate";
+import { downloadCasePdf } from "./casePdfutils";
 import "./CasePDFExport.css";
 
 const CasePdfExport = ({ caseItem, buttonLabel = "Export PDF" }) => {
@@ -33,29 +31,10 @@ const CasePdfExport = ({ caseItem, buttonLabel = "Export PDF" }) => {
 
   const handleDownload = async () => {
     if (downloading) return;
-
-    // Detached element: style + markup travel together
-    const container = document.createElement("div");
-    container.innerHTML = `<style>${PDF_CSS}</style>${buildReportBody(caseItem)}`;
-
     try {
       setDownloading(true);
       setError("");
-
-      await html2pdf()
-        .set({
-          margin: 10,
-          filename: `case-${caseItem?.caseNumber || caseItem?._id || "report"}.pdf`,
-          image: { type: "jpeg", quality: 0.98 },
-          html2canvas: { scale: 2, useCORS: true },
-          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-          pagebreak: {
-            mode: ["css", "legacy"],
-            avoid: ["tr", "li", ".section h2", ".note"],
-          },
-        })
-        .from(container)
-        .save();
+      await downloadCasePdf(caseItem);
     } catch (err) {
       console.error("PDF download error:", err);
       setError("Failed to generate PDF.");

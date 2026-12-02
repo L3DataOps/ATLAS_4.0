@@ -135,7 +135,7 @@ const CaseDetailsContent = () => {
 
     const intervalId = setInterval(async () => {
       try {
-        const response = await fetch(`${API_URL}/cases/${id}`);
+        const response = await fetch(`${API_URL}/rnm/case/${id}`);
 
         if (!response.ok) {
           throw new Error("Failed to refresh case.");
@@ -165,8 +165,7 @@ const CaseDetailsContent = () => {
     "Major",
     "Minor",
     "Network",
-    "Facilities",
-    "Civil",
+    "Maintenance",
     "Site Access",
   ];
 
@@ -177,7 +176,7 @@ const CaseDetailsContent = () => {
     setCategory(newCategory);
 
     try {
-      const response = await fetch(`${API_URL}/cases/${caseItem._id}`, {
+      const response = await fetch(`${API_URL}/rnm/case/${caseItem._id}`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
@@ -223,7 +222,7 @@ const CaseDetailsContent = () => {
     setTogglingFlag(true);
 
     try {
-      const response = await fetch(`${API_URL}/cases/${caseItem._id}`, {
+      const response = await fetch(`${API_URL}/rnm/case/${caseItem._id}`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
@@ -312,7 +311,7 @@ const CaseDetailsContent = () => {
             <div className="rnm-site-info">
               <h4>{caseItem.site?.siteName || "Unknown Site"}</h4>
 
-              <p>{caseItem.site?.region?.slice(0, 4) || "N/A"}</p>
+              <p>{caseItem.customer?.customerName || "Unknown Customer"}</p>
             </div>
 
             <select
