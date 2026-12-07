@@ -10,14 +10,10 @@ import redFlagIcon from "../../images/red-flag.png";
 
 import TimeTile from "./components/TimeTile";
 import InitialDesc from "./components/InitialDesc";
-import AuxCard from "./components/AuxCard";
-import EqInfoCard from "./components/EqInfoCard";
 import ActivityNoteSection from "./components/ActivityNoteSection";
 import TabCard from "./TabCardSection/TabCard";
 import Timecard from "./components/Timecard";
 import TechCard from "./components/TechCard";
-import DQC from "./components/DQC";
-import Checklist from "./components/Checklist";
 
 const API_URL = import.meta.env.VITE_API;
 const POLL_INTERVAL_MS = 1000;

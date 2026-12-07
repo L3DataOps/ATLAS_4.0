@@ -340,5 +340,87 @@
 
 
 
+/* =========================
+   CASE LOG SECTION
+========================= */
 
+.rnm-log-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+
+  overflow-y: auto;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border: 1px solid #e2e5ea;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.rnm-log-section > .rnm-overline {
+  position: sticky;
+  top: -1rem;
+  z-index: 1;
+  padding: 0.25rem 0 0.5rem;
+  background: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #6b7280;
+}
+
+.rnm-log-section > p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* Individual entry */
+.rnm-log-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.6rem 0.75rem;
+  border-left: 3px solid #3b82f6;
+  background: #f8fafc;
+  border-radius: 0 6px 6px 0;
+}
+
+.rnm-log-entry p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: #1f2937;
+  word-break: break-word;
+}
+
+.rnm-log-entry span {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.rnm-log-entry:hover {
+  background: #eff6ff;
+}
+
+/* Slim scrollbar */
+.rnm-log-section::-webkit-scrollbar {
+  width: 6px;
+}
+
+.rnm-log-section::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+/* Don't clip the log when exporting to PDF */
+@media print {
+  .rnm-log-section {
+    max-height: none;
+    overflow: visible;
+    box-shadow: none;
+  }
+}
 

@@ -5,10 +5,12 @@ import "./TabCard.css";
 import Overview from "./tabs/Overview";
 import VPN from "./tabs/VPN";
 import Email from "./tabs/Email";
+import CaseLogSection from "./tabs/CaseLogSection";
 
 import mainIcon from "../../../images/home.png";
 import infoIcon from "../../../images/vpn.png";
 import emailIcon from "../../../images/mail.png";
+import historyIcon from "../../../images/history.png";
 
 const TabCard = ({ caseItem, setCaseItem }) => {
   const [activeTab, setActiveTab] = useState(0);
@@ -85,6 +87,11 @@ const TabCard = ({ caseItem, setCaseItem }) => {
           onSendEmail={handleSendEmail}
         />
       ),
+    },
+    {
+      name: "Change Log",
+      icon: historyIcon,
+      component: <CaseLogSection basePath="/rnm/case" />,
     },
   ];
 

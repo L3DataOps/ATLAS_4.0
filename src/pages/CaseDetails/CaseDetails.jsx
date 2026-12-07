@@ -277,7 +277,13 @@ const CaseDetailsContent = () => {
   // =========================
 
   return (
-    <div className="sof-case-details-page">
+    <div
+      className={`sof-case-details-page ${
+        caseItem.caseIsOpened === false
+          ? "closed-case-details"
+          : "open-case-details"
+      }`}
+    >
       {/* =========================
           TOP SECTION
       ========================= */}

@@ -331,7 +331,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  max-height: 140px;
+  max-height: 100px;
   overflow-y: auto;
   padding: 8px;
   margin-bottom: 10px;
@@ -418,4 +418,19 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+.distribution-list-container{
+  max-height: 320px;
+
+}
+
+.distribution-list-emails{
+  max-height: 130px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+.rnm-log-section{
+  max-height: 300px;
 }
