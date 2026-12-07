@@ -102,6 +102,11 @@ const CaseCard = ({ case: caseItem }) => {
 
       <div className="section">
         <h5>{tags[0] || "No Tags"}</h5>
+        <h6>
+          {caseItem.description?.length > 100
+            ? `${caseItem.description.slice(0, 100)}...`
+            : caseItem.description}
+        </h6>
       </div>
 
       <div className="section">

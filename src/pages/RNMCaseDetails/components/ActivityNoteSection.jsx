@@ -15,11 +15,10 @@ const ActivityNoteSection = ({ caseItem, setCaseItem }) => {
       site: updatedCase.site ?? prev.site,
       equipment: updatedCase.equipment ?? prev.equipment,
     }));
+
     setIsAddingNote(false);
   };
 
-  // Shared by edit + delete: same shape of response (a full,
-  // repopulated case), same sync-into-context logic.
   const handleNoteUpdated = (updatedCase) => {
     setCaseItem((prev) => ({
       ...prev,
@@ -36,6 +35,12 @@ const ActivityNoteSection = ({ caseItem, setCaseItem }) => {
   useEffect(() => {
     setNotes(caseItem?.caseNotes || []);
   }, [caseItem]);
+
+  const sortedNotes = [...notes].sort(
+    (a, b) => new Date(b.createdAt) - new Date(a.createdAt),
+  );
+
+  const hasNotes = sortedNotes.length > 0;
 
   return (
     <div className="activity-note-section">
@@ -54,7 +59,15 @@ const ActivityNoteSection = ({ caseItem, setCaseItem }) => {
 
       <div className="border"></div>
 
-      <div className="activity-notes-container">
+      <div
+        className={`activity-notes-container ${
+          hasNotes ? "has-notes" : "empty"
+        }`}
+      >
+        {!hasNotes && !isAddingNote && (
+          <div className="no-notes-watermark">No Notes Added</div>
+        )}
+
         {isAddingNote && (
           <RNMActivityNoteNew
             onSave={handleSaveNote}
@@ -63,17 +76,15 @@ const ActivityNoteSection = ({ caseItem, setCaseItem }) => {
           />
         )}
 
-        {[...notes]
-          .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-          .map((note, index) => (
-            <ActivityNoteCard
-              key={note._id || note.id || index}
-              note={note}
-              caseId={caseItem._id}
-              caseItem={caseItem}
-              onUpdated={handleNoteUpdated}
-            />
-          ))}
+        {sortedNotes.map((note, index) => (
+          <ActivityNoteCard
+            key={note._id || note.id || index}
+            note={note}
+            caseId={caseItem._id}
+            caseItem={caseItem}
+            onUpdated={handleNoteUpdated}
+          />
+        ))}
       </div>
     </div>
   );

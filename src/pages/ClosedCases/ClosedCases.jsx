@@ -94,7 +94,7 @@ const ClosedCases = () => {
   });
 
   return (
-    <div>
+    <div className="closed-cases-container">
       <SearchBar value={search} onChange={setSearch} />
       <div className="header-container">
         <SearchTile

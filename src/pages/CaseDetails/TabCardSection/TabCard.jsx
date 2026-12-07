@@ -7,6 +7,7 @@ import Parts from "./tabs/Parts";
 import Invoices from "./tabs/Invoices";
 import Email from "./tabs/Email";
 import Attachments from "./tabs/Attachments";
+import CaseLogSection from "./tabs/CaseLogSection";
 
 import mainIcon from "../../../images/home.png";
 import infoIcon from "../../../images/info.png";
@@ -14,6 +15,7 @@ import partIcon from "../../../images/tools.png";
 import invoicesIcon from "../../../images/invoice.png";
 import emailIcon from "../../../images/mail.png";
 import attachmentsIcon from "../../../images/attach-file.png";
+import historyIcon from "../../../images/history.png";
 
 const TabCard = ({ caseItem, setCaseItem }) => {
   const [activeTab, setActiveTab] = useState(0);
@@ -48,6 +50,11 @@ const TabCard = ({ caseItem, setCaseItem }) => {
       name: "Attachments",
       icon: attachmentsIcon,
       component: <Attachments caseItem={caseItem} />,
+    },
+    {
+      name: "Change Log",
+      icon: historyIcon,
+      component: <CaseLogSection basePath="/cases" />,
     },
   ];
 

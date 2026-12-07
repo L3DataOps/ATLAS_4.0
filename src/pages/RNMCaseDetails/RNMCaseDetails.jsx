@@ -10,14 +10,10 @@ import redFlagIcon from "../../images/red-flag.png";
 
 import TimeTile from "./components/TimeTile";
 import InitialDesc from "./components/InitialDesc";
-import AuxCard from "./components/AuxCard";
-import EqInfoCard from "./components/EqInfoCard";
 import ActivityNoteSection from "./components/ActivityNoteSection";
 import TabCard from "./TabCardSection/TabCard";
 import Timecard from "./components/Timecard";
 import TechCard from "./components/TechCard";
-import DQC from "./components/DQC";
-import Checklist from "./components/Checklist";
 
 const API_URL = import.meta.env.VITE_API;
 const POLL_INTERVAL_MS = 1000;
@@ -135,7 +131,7 @@ const CaseDetailsContent = () => {
 
     const intervalId = setInterval(async () => {
       try {
-        const response = await fetch(`${API_URL}/cases/${id}`);
+        const response = await fetch(`${API_URL}/rnm/case/${id}`);
 
         if (!response.ok) {
           throw new Error("Failed to refresh case.");
@@ -165,8 +161,7 @@ const CaseDetailsContent = () => {
     "Major",
     "Minor",
     "Network",
-    "Facilities",
-    "Civil",
+    "Maintenance",
     "Site Access",
   ];
 
@@ -177,7 +172,7 @@ const CaseDetailsContent = () => {
     setCategory(newCategory);
 
     try {
-      const response = await fetch(`${API_URL}/cases/${caseItem._id}`, {
+      const response = await fetch(`${API_URL}/rnm/case/${caseItem._id}`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
@@ -223,7 +218,7 @@ const CaseDetailsContent = () => {
     setTogglingFlag(true);
 
     try {
-      const response = await fetch(`${API_URL}/cases/${caseItem._id}`, {
+      const response = await fetch(`${API_URL}/rnm/case/${caseItem._id}`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
@@ -312,7 +307,7 @@ const CaseDetailsContent = () => {
             <div className="rnm-site-info">
               <h4>{caseItem.site?.siteName || "Unknown Site"}</h4>
 
-              <p>{caseItem.site?.region?.slice(0, 4) || "N/A"}</p>
+              <p>{caseItem.customer?.customerName || "Unknown Customer"}</p>
             </div>
 
             <select

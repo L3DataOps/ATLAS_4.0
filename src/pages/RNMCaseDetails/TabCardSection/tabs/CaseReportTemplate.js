@@ -93,7 +93,9 @@ export const PDF_CSS = `
 
 
 const buildNotesHtml = (notes) => {
-  const list = Array.isArray(notes) ? notes : [];
+  const list = (Array.isArray(notes) ? notes : []).filter(
+    (note) => note?.activityNoteStatus !== "Internal",
+  );
 
   if (!list.length) {
     return `

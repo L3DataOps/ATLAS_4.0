@@ -9,4 +9,9 @@
   overflow-y: auto;
   margin-left: 250px; /* Adjust based on sidebar width */
   min-height: 100vh;
+
+}
+
+.app-layout.closed-cases-layout .main-content {
+  background-color: #858585;
 }
