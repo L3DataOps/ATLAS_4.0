@@ -293,3 +293,10 @@ select {
   display: flex;
   justify-content: space-between;
 }
+
+
+.rnm-activity-note.resolved-note .activity-note-card{
+  border: 2px solid #067532;
+  background-color: rgb(204, 245, 220);
+  border-radius: 6px;
+}

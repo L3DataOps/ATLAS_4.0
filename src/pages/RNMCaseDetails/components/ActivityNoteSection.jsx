@@ -36,9 +36,17 @@ const ActivityNoteSection = ({ caseItem, setCaseItem }) => {
     setNotes(caseItem?.caseNotes || []);
   }, [caseItem]);
 
-  const sortedNotes = [...notes].sort(
-    (a, b) => new Date(b.createdAt) - new Date(a.createdAt),
-  );
+  const isResolvedNote = (note) =>
+    note.activityNoteStatus === "Resolved" && note.status === "Resolved";
+
+  const sortedNotes = [...notes].sort((a, b) => {
+    const aResolved = isResolvedNote(a);
+    const bResolved = isResolvedNote(b);
+
+    if (aResolved !== bResolved) return aResolved ? -1 : 1;
+
+    return new Date(b.createdAt) - new Date(a.createdAt);
+  });
 
   const hasNotes = sortedNotes.length > 0;
 
@@ -77,13 +85,19 @@ const ActivityNoteSection = ({ caseItem, setCaseItem }) => {
         )}
 
         {sortedNotes.map((note, index) => (
-          <ActivityNoteCard
+          <div
             key={note._id || note.id || index}
-            note={note}
-            caseId={caseItem._id}
-            caseItem={caseItem}
-            onUpdated={handleNoteUpdated}
-          />
+            className={`rnm-activity-note ${
+              isResolvedNote(note) ? "resolved-note" : ""
+            }`}
+          >
+            <ActivityNoteCard
+              note={note}
+              caseId={caseItem._id}
+              caseItem={caseItem}
+              onUpdated={handleNoteUpdated}
+            />
+          </div>
         ))}
       </div>
     </div>

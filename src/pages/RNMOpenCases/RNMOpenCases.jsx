@@ -14,7 +14,7 @@ const RNMOpenCases = () => {
     category: "",
     siteName: "",
     tags: "",
-    actionTaken: "",
+    status: "",
     equipment: "",
   });
 
@@ -66,6 +66,7 @@ const RNMOpenCases = () => {
         c.site?.region?.toLowerCase().includes(globalQuery) ||
         c.equipment?.equipmentName?.toLowerCase().includes(globalQuery) ||
         c.description?.toLowerCase().includes(globalQuery) ||
+        c.status?.toLowerCase().includes(globalQuery) ||
         c.tags?.some((tag) => tag.name?.toLowerCase().includes(globalQuery))
       );
     }
@@ -83,6 +84,8 @@ const RNMOpenCases = () => {
         c.site?.siteName
           ?.toLowerCase()
           .includes(filters.siteName.toLowerCase())) &&
+      (!filters.status ||
+        c.status?.toLowerCase().includes(filters.status.toLowerCase())) &&
       (!filters.region ||
         c.site?.region?.toLowerCase().includes(filters.region.toLowerCase())) &&
       (!filters.tags ||
@@ -133,8 +136,8 @@ const RNMOpenCases = () => {
 
         <SearchTile
           title="Action Taken"
-          value={filters.actionTaken}
-          onChange={(v) => updateFilter("actionTaken", v)}
+          value={filters.status}
+          onChange={(v) => updateFilter("status", v)}
         />
       </div>
       <div className="break"></div>

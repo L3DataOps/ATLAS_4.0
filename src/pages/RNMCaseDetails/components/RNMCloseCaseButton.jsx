@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../../context/AuthContext";
 import { useCase } from "../../../context/CaseContext";
 import "./temp.css";
@@ -9,7 +10,7 @@ const RNM_CASE_URL = `${API_URL}/rnm/case`;
 const RNMCloseCaseButton = () => {
   const { token } = useAuth();
   const { caseItem, setCaseItem } = useCase();
-
+  const navigate = useNavigate();
   const [closing, setClosing] = useState(false);
 
   if (!caseItem) {
@@ -73,11 +74,12 @@ const RNMCloseCaseButton = () => {
         throw new Error(errorData.error || "Failed to close case.");
       }
 
-      setCaseItem(await response.json());
+      console.log("Close succeeded, navigating...");
+      setCaseItem(null);
+      navigate("/rnm-closed-cases", { replace: true });
     } catch (error) {
       console.error("Error closing RNM case:", error);
       alert(error.message || "Failed to close case.");
-    } finally {
       setClosing(false);
     }
   };
