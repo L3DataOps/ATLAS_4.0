@@ -154,7 +154,7 @@ const Overview = ({ caseItem }) => {
           <h5>Alarm Matrix</h5>
           {fileUrl ? (
             <h5>
-              <a href={`ms-excel:ofe|u|${fileUrl}`}>{fileName}</a>
+              <a href={`ms-excel:ofv|u|${fileUrl}`}>{fileName}</a>
               {" · "}
               <a href={fileUrl} download>
                 Download

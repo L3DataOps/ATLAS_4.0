@@ -25,7 +25,6 @@ const CreateCase = () => {
   // =====================================================
   // State
   // =====================================================
-
   const [loading, setLoading] = useState(true);
 
   const [sites, setSites] = useState([]);
@@ -61,7 +60,6 @@ const CreateCase = () => {
   // =====================================================
   // Fetch Sites
   // =====================================================
-
   useEffect(() => {
     const fetchSites = async () => {
       try {
@@ -238,6 +236,7 @@ const CreateCase = () => {
     if (!severity) return "Select severity";
     if (selectedTags.length === 0) return "Select at least one issue tag";
     if (!description.trim()) return "Enter a description";
+
     const allQuestionsAnswered = equipmentQuestions.every(
       (q) => questionResponses?.[q] !== undefined,
     );
@@ -245,6 +244,7 @@ const CreateCase = () => {
     if (!allQuestionsAnswered) {
       return "Please answer all equipment questions";
     }
+
     return null;
   };
 
@@ -255,6 +255,7 @@ const CreateCase = () => {
   // =====================================================
   const handleCreate = async () => {
     const error = validateForm();
+
     if (error) {
       alert(error);
       return;
@@ -336,16 +337,13 @@ const CreateCase = () => {
               <InitialDescription
                 description={description}
                 setDescription={setDescription}
-              />
-            </div>
-
-            <div className="across">
-              <Tags
                 tags={tags}
                 selectedTags={selectedTags}
                 setSelectedTags={setSelectedTags}
               />
+            </div>
 
+            <div className="across">
               <DQC
                 selectedEquipment={selectedEquipment}
                 equipmentQuestions={equipmentQuestions}

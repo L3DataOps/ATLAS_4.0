@@ -145,7 +145,6 @@ const CreateCase = () => {
   // =====================================================
   useEffect(() => {
     setCategory("");
-    setDescription("");
     setSelectedTags([]);
   }, [selectedEquipment?._id]);
 

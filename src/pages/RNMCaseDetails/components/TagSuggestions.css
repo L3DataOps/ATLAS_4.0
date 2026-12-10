@@ -1,0 +1,72 @@
+/* Suggested + selected tag bubbles under the activity note textarea */
+
+.tag-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tag-suggestions-label {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-right: 2px;
+}
+
+.tag-bubble {
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.12s, border-color 0.12s;
+}
+
+/* Not yet attached: outlined */
+.tag-bubble-suggested {
+  background: #fff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.tag-bubble-suggested:hover {
+  background: #eff6ff;
+}
+
+/* Attached by hand: solid */
+.tag-bubble-selected {
+  background: #2563eb;
+  color: #fff;
+}
+
+.tag-bubble-selected:hover {
+  background: #1d4ed8;
+}
+
+/* Attached automatically from the note: lighter, dashed */
+.tag-bubble-auto {
+  background: #dbeafe;
+  color: #1e40af;
+  border: 1px dashed #60a5fa;
+}
+
+.tag-bubble-auto:hover {
+  background: #bfdbfe;
+}
+
+/* "Clear" link at the end of the suggestions row */
+.tag-suggestions-clear {
+  background: none;
+  border: none;
+  padding: 3px 4px;
+  font-size: 0.75rem;
+  color: #6b7280;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.tag-suggestions-clear:hover {
+  color: #374151;
+}

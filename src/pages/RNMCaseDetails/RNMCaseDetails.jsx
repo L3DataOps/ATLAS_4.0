@@ -108,6 +108,7 @@ const CaseDetailsContent = () => {
 
   const [category, setCategory] = useState(caseItem.category || "");
   const [togglingFlag, setTogglingFlag] = useState(false);
+  const [reopening, setReopening] = useState(false);
 
   const caseItemRef = useRef(caseItem);
 
@@ -246,6 +247,46 @@ const CaseDetailsContent = () => {
   };
 
   // =========================
+  // REOPEN
+  // =========================
+
+  const handleReopenCase = async () => {
+    if (!caseItem?._id || reopening) return;
+
+    const confirmed = window.confirm(
+      "Are you sure you want to reopen this case?",
+    );
+    if (!confirmed) return;
+
+    try {
+      setReopening(true);
+
+      const response = await fetch(
+        `${API_URL}/rnm/case/${caseItem._id}/reopen`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        },
+      );
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.error || "Failed to reopen case.");
+      }
+
+      setCaseItem(await response.json());
+    } catch (err) {
+      console.error("REOPEN ERROR:", err);
+      alert(err.message || "Failed to reopen case.");
+    } finally {
+      setReopening(false);
+    }
+  };
+
+  // =========================
   // DATE FORMAT
   // =========================
 
@@ -270,9 +311,36 @@ const CaseDetailsContent = () => {
   // =========================
   // RENDER
   // =========================
+  const isClosed =
+    caseItem.caseIsOpened === false || caseItem.status === "Closed";
 
   return (
-    <div className="rnm-case-details-page">
+    <div
+      className={`rnm-case-details-page ${isClosed ? "rnm-case-closed" : ""}`}
+    >
+      {/* =========================
+          CLOSED BANNER + REOPEN
+      ========================= */}
+
+      {isClosed && (
+        <div className="rnm-closed-banner">
+          <span>
+            This case is closed
+            {caseItem.completedAt &&
+              ` on ${formatDateTime(caseItem.completedAt)}`}
+          </span>
+
+          <button
+            type="button"
+            className="rnm-reopen-button"
+            onClick={handleReopenCase}
+            disabled={reopening}
+          >
+            {reopening ? "Reopening..." : "Reopen Case"}
+          </button>
+        </div>
+      )}
+
       {/* =========================
           TOP SECTION
       ========================= */}

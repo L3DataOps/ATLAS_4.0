@@ -582,3 +582,36 @@
   outline: 2px solid #38bdf8;
   outline-offset: 3px;
 }
+
+/* Closed case styling */
+.rnm-case-closed {
+  background-color: #1f1f1f;
+
+}
+
+.rnm-closed-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 26px;
+  margin-bottom: 12px;
+  background: #e0e0e0;
+  border: 3px solid #d60505;
+  border-radius: 8px;
+  font-weight: 600;
+  position: sticky;
+}
+
+.rnm-reopen-button {
+  padding: 8px 18px;
+  color: #fff;
+  background: #192bef;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.rnm-reopen-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

@@ -12,6 +12,10 @@
 
 }
 
-.app-layout.closed-cases-layout .main-content {
+.app-layout.closed-cases-layout .main-content{
   background-color: #858585;
+}
+
+.app-layout:has(.rnm-case-closed) .main-content {
+  background-color: #1f1f1f;
 }
